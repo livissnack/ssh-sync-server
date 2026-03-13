@@ -1,0 +1,24 @@
+services:
+  ssh-sync:
+    image: ssh-sync-server:v0.1.1 # 如果你已经 build 了镜像
+    # 或者直接使用我们之前写的 Dockerfile 自动构建
+    build: .
+    container_name: ssh-sync-service
+    restart: always
+    ports:
+      - "59120:59120"
+    volumes:
+      - ./data:/app/storage # 将当前目录下的 data 文件夹映射到容器内
+    environment:
+      - TZ=Asia/Shanghai # 设置时区为中国标准时间
+    # 🚀 在这里自定义你的启动参数
+    command: >
+      -H 0.0.0.0
+      -p 8080
+      -u admin
+      -P "YourGigaStrongPassword"
+      -d /app/storage
+
+networks:
+  default:
+    name: ssh-sync-network
