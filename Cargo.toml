@@ -1,0 +1,27 @@
+[package]
+name = "ssh-sync-server"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# Web 框架
+axum = "0.7"
+# 异步运行时，必须开启 "full" 特性
+tokio = { version = "1.0", features = ["full"] }
+# HTTP 工具（身份验证、CORS 等）
+tower-http = { version = "0.5", features = ["auth", "cors"] }
+
+# WebDAV 协议实现
+dav-server = "0.6"
+
+# 命令行参数解析，必须开启 "derive" 特性
+clap = { version = "4.4", features = ["derive"] }
+
+# 安全加密相关
+argon2 = "0.5"
+rand_core = { version = "0.6", features = ["std"] }
+base64 = "0.22"
+
+# 序列化与反序列化，必须开启 "derive" 特性
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"

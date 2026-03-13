@@ -1,0 +1,46 @@
+name: Linux Build & Release
+
+on:
+  push:
+    branches: [ "main" ]
+    tags: [ "v*" ]
+  pull_request:
+    branches: [ "main" ]
+
+env:
+  CARGO_TERM_COLOR: always
+  BINARY_NAME: ssh-sync-server
+
+jobs:
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Rust Cache
+        uses: Swatinem/rust-cache@v2
+
+      - name: Build Release
+        run: cargo build --release
+
+      # 仅在推送 Tag 时执行发布到 Release
+      - name: Upload to Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: svenstaro/upload-release-action@v2
+        with:
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          file: target/release/${{ env.BINARY_NAME }}
+          asset_name: ${{ env.BINARY_NAME }}-linux-x64
+          tag: ${{ github.ref }}
+          overwrite: true
+
+      # (可选) 如果你想直接把二进制文件作为 Artifact 暂存，方便 PR 时下载测试
+      - name: Upload Artifact
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-binary
+          path: target/release/${{ env.BINARY_NAME }}
