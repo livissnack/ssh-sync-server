@@ -1,0 +1,17 @@
+.git
+.github
+data
+storage
+*.md
+nginx.conf
+docker-compose.yml
+
+# 只保留 release 二进制，缩小构建上下文
+target/debug
+target/**/deps
+target/**/build
+target/**/incremental
+target/**/.fingerprint
+target/**/*.d
+target/**/*.rlib
+target/**/*.rmeta

@@ -1,3 +1,5 @@
 /target
 /.idea/
 /storage/
+/data/
+.env
